@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Fitness Tracking App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- SCREEN 1: WELCOME -->
+    <section id="welcome" class="screen active">
+      <div class="welcome-content">
+        <div class="logo">FIT<span>TRACK</span></div>
+
+        <div class="hero-icon">🏃</div>
+
+        <h1>Your Fitness Journey Starts Here</h1>
+        <p>
+          Track your activities, achieve your goals,
+          and build healthier habits every day.
+        </p>
+
+        <button class="primary-btn" onclick="showScreen('signup')">
+          Get Started
+        </button>
+
+        <p class="small-text">
+          Already have an account?
+          <a href="#" onclick="showScreen('signup')">Login</a>
+        </p>
+      </div>
+    </section>
+
+
+    <!-- SCREEN 2: SIGN UP -->
+    <section id="signup" class="screen">
+      <div class="form-content">
+
+        <div class="logo">FIT<span>TRACK</span></div>
+
+        <h1>Create Account</h1>
+        <p>Start your fitness journey today.</p>
+
+        <form id="signupForm">
+
+          <label for="name">Full Name</label>
+          <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password"
+            placeholder="Minimum 6 characters"
+            minlength="6" required>
+
+          <label for="goal">Daily Step Goal</label>
+          <select id="goal">
+            <option value="5000">5,000 steps</option>
+            <option value="8000" selected>8,000 steps</option>
+            <option value="10000">10,000 steps</option>
+            <option value="12000">12,000 steps</option>
+          </select>
+
+          <button type="submit" class="primary-btn">
+            Create Account
+          </button>
+
+        </form>
+
+        <p class="small-text">
+          Already registered?
+          <a href="#" onclick="showScreen('welcome')">Go Back</a>
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- SCREEN 3: HOME DASHBOARD -->
+    <section id="dashboard" class="screen">
+
+      <header class="top-header">
+        <div>
+          <p class="small-text">Welcome back,</p>
+          <h2 id="userName">Rahul!</h2>
+        </div>
+        <div class="profile-icon">👤</div>
+      </header>
+
+      <div class="section-heading">
+        <h2>Today's Activity</h2>
+        <p>Keep moving forward!</p>
+      </div>
+
+      <div class="steps-card">
+        <p>DAILY STEPS</p>
+        <h1 id="steps">6,250</h1>
+        <p>Steps completed</p>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="stepProgress"></div>
+        </div>
+
+        <p id="goalText">Goal: 8,000 steps</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <p>Calories</p>
+          <h2 id="calories">320</h2>
+          <small>kcal burned</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📍</div>
+          <p>Distance</p>
+          <h2 id="distance">4.2</h2>
+          <small>kilometers</small>
+        </div>
+
+      </div>
+
+      <div class="workout-card">
+        <h3>Ready for a workout?</h3>
+        <p>Take a step toward your fitness goals.</p>
+        <button class="primary-btn"
+          onclick="showScreen('activity')">
+          Start Workout
+        </button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-item selected"
+          onclick="showScreen('dashboard')">
+          🏠<span>Home</span>
+        </button>
+
+        <button class="nav-item"
+          onclick="showScreen('activity')">
+          🏃<span>Activity</span>
+        </button>
+
+        <button class="nav-item"
+          onclick="showScreen('progress')">
+          📊<span>Progress</span>
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 4: ACTIVITY TRACKING -->
+    <section id="activity" class="screen">
+
+      <header class="top-header">
+        <div>
+          <h2>Activity Tracking</h2>
+          <p class="small-text">Monitor your daily movement</p>
+        </div>
+      </header>
+
+      <div class="activity-summary">
+
+        <div class="activity-circle">
+          <span>👟</span>
+          <h2 id="activitySteps">6,250</h2>
+          <p>Total Steps</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p>🔥 Calories</p>
+            <h2 id="activityCalories">320</h2>
+            <small>kcal</small>
+          </div>
+
+          <div class="stat-card">
+            <p>📍 Distance</p>
+            <h2 id="activityDistance">4.2</h2>
+            <small>km</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <h2>Choose an Activity</h2>
+        <p>Select your workout type.</p>
+      </div>
+
+      <div class="activity-options">
+
+        <button class="activity-option"
+          onclick="selectWorkout('Walking')">
+          🚶 Walking
+        </button>
+
+        <button class="activity-option"
+          onclick="selectWorkout('Running')">
+          🏃 Running
+        </button>
+
+        <button class="activity-option"
+          onclick="selectWorkout('Cycling')">
+          🚴 Cycling
+        </button>
+
+        <button class="activity-option"
+          onclick="selectWorkout('Yoga')">
+          🧘 Yoga
+        </button>
+
+      </div>
+
+      <div class="workout-card">
+        <h3 id="workoutTitle">Walking Workout</h3>
+        <p id="workoutDescription">
+          Ready to get moving?
+        </p>
+
+        <button class="primary-btn" onclick="logWorkout()">
+          Log 15-Minute Workout
+        </button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-item"
+          onclick="showScreen('dashboard')">
+          🏠<span>Home</span>
+        </button>
+
+        <button class="nav-item selected"
+          onclick="showScreen('activity')">
+          🏃<span>Activity</span>
+        </button>
+
+        <button class="nav-item"
+          onclick="showScreen('progress')">
+          📊<span>Progress</span>
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 5: WEEKLY PROGRESS -->
+    <section id="progress" class="screen">
+
+      <header class="top-header">
+        <div>
+          <h2>Your Progress</h2>
+          <p class="small-text">Keep improving every day!</p>
+        </div>
+      </header>
+
+      <div class="steps-card">
+        <p>WEEKLY AVERAGE</p>
+        <h1 id="weeklyAverage">7,200</h1>
+        <p>Steps per day</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Weekly Steps</h3>
+
+        <div class="chart" id="weeklyChart">
+          <div class="chart-column">
+            <div class="bar" style="height:60%"></div>
+            <span>Mon</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:75%"></div>
+            <span>Tue</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:45%"></div>
+            <span>Wed</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:90%"></div>
+            <span>Thu</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:70%"></div>
+            <span>Fri</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:80%"></div>
+            <span>Sat</span>
+          </div>
+
+          <div class="chart-column">
+            <div class="bar" style="height:55%"></div>
+            <span>Sun</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <p>🔥 Calories</p>
+          <h2 id="weeklyCalories">2,240</h2>
+          <small>kcal this week</small>
+        </div>
+
+        <div class="stat-card">
+          <p>🎯 Goal</p>
+          <h2 id="completion">85%</h2>
+          <small>completion</small>
+        </div>
+
+      </div>
+
+      <div class="workout-card">
+        <h3>🏆 Keep it up!</h3>
+        <p>Every small step brings you closer to your goal.</p>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-item"
+          onclick="showScreen('dashboard')">
+          🏠<span>Home</span>
+        </button>
+
+        <button class="nav-item"
+          onclick="showScreen('activity')">
+          🏃<span>Activity</span>
+        </button>
+
+        <button class="nav-item selected"
+          onclick="showScreen('progress')">
+          📊<span>Progress</span>
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
